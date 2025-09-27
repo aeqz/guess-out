@@ -1,0 +1,53 @@
+.guess-out {
+  --veil-left: 50%;
+  --track-height: 4rem;
+
+  display: flex;
+  align-items: center;
+  background-color: var(--color-1);
+}
+
+@media only screen and (max-width: 600px) {
+  .guess-out {
+    --track-height: 3rem;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .guess-out {
+    --veil-left: 45%;
+  }
+}
+
+@media only screen and (min-width: 1800px) {
+  .guess-out {
+    --veil-left: 55%;
+  }
+}
+
+.guess-out::after {
+  content: "";
+  position: absolute;
+  inset: 0 var(--track-height) 0 var(--veil-left);
+  border-left: dashed var(--border-width) var(--color-1);
+  border-right: dashed var(--border-width) var(--color-1);
+  background-color: var(--color-2);
+}
+
+.guess-out .ball-track {
+  position: relative;
+  flex: auto;
+  height: var(--track-height);
+  color: var(--color-1);
+  background-color: var(--color-2);
+}
+
+.guess-out .ball-track .ball {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(100% - var(--ball-progress) + var(--track-height));
+  width: var(--track-height);
+  border-radius: 50%;
+  background-color: var(--color-1);
+}
